@@ -1,0 +1,555 @@
+# Rails loads locale files in path order. Load these first so upstream Korean translations take precedence.
+---
+ko:
+  about:
+    default_thumbnail_description: 코끼리를 닮은 마스토돈 두 마리가 웃으며 종이비행기를 주고받는 그림입니다. 밝고 푸른 하늘에는 나무와 다른 마스토돈들이 있는 행성들이 떠 있습니다.
+  accounts:
+    api_errors:
+      2fa_required: 2단계 인증을 설정해야 계정을 사용할 수 있습니다.
+      account_deleted: 계정이 삭제되었습니다.
+      account_suspended: 계정이 정지되었습니다.
+      login_disabled: 현재 계정에 로그인할 수 없습니다.
+      memorial: 계정이 추모 계정으로 전환되었습니다.
+      pending_approval: 계정이 중재자의 승인을 기다리고 있습니다.
+      pending_confirmation: 계정에 인증된 이메일 주소가 없습니다.
+  admin:
+    account_actions:
+      notification_title: 사용자에게 보낼 알림과 메시지
+      text_box_title: 이 조치를 취하면 생기는 일
+      title: '@%{acct} 계정에 중재 조치 적용'
+      types:
+        delete: 게시물 삭제
+        disable: 계정 동결
+        mark_as_sensitive: 게시물을 민감함으로 표시
+        none: 경고 보내기
+        sensitive: 계정을 민감함으로 표시
+        silence: 계정 제한
+        suspend: 계정 정지
+    accounts:
+      disable_sign_in_token: 보안 코드 확인 일시적으로 끄기
+      enable_sign_in_token: 보안 코드 확인 켜기
+      enable_unconfirmed: 확인 이메일 발송 허용
+    action_logs:
+      action_types:
+        destroy_collection: 컬렉션 삭제
+        disable_sign_in_token_user: 이메일 토큰 인증 끄기
+        enable_sign_in_token_user: 이메일 토큰 인증 켜기
+        remove_header_user: 헤더 이미지 삭제
+        update_collection: 컬렉션 수정
+        update_tag: 해시태그 수정
+      actions:
+        create_moderation_subscription_html: '%{name} 님이 %{target} 중재 목록을 구독했습니다'
+        destroy_account_html: '%{name} 님이 %{target} 계정의 데이터를 삭제했습니다'
+        destroy_moderation_subscription_html: '%{name} 님이 %{target} 중재 목록 구독을 삭제했습니다'
+        disable_sign_in_token_user_html: '%{name} 님이 %{target} 님의 이메일 토큰 인증을 비활성화했습니다'
+        enable_sign_in_token_user_html: '%{name} 님이 %{target} 님의 이메일 토큰 인증을 활성화했습니다'
+        remove_header_user_html: '%{name} 님이 %{target} 님의 헤더 이미지를 삭제했습니다'
+        update_tag_html: '%{name} 님이 %{target} 설정을 다음과 같이 바꿨습니다:'
+      automated_actions:
+        create_domain_allow_html: '%{target} 도메인과의 연합을 자동으로 허용했습니다'
+        create_domain_block_html: '%{target} 도메인을 자동으로 차단했습니다'
+        destroy_domain_allow_html: '%{target} 도메인과의 연합 허용을 자동으로 해제했습니다'
+        destroy_domain_block_html: '%{target} 도메인의 차단을 자동으로 해제했습니다'
+        update_domain_block_html: '%{target} 도메인의 차단 설정을 자동으로 업데이트했습니다'
+      deleted_suggestion: 삭제된 중재 목록 구독
+      suggested_by_html: '%{subscription}에서 제안한 조치'
+    dashboard:
+      pending_server_checks_html:
+        other: 서버에 확인이 필요한 문제가 <strong>%{count}건</strong> 있습니다. <a href="%{url}">서버 상태</a>에서 자세한 내용을 확인하세요.
+    domain_blocks:
+      confirm_downgrade:
+        cancel: 취소
+        confirm: 차단 수준 낮추기
+        preamble_html: <strong>%{domain}</strong> 및 그 하위 도메인에 적용된 차단 수준을 낮추려고 합니다.
+        title: '%{domain} 도메인의 차단 수준을 낮출까요?'
+    email_subscriptions:
+      accounts:
+        show:
+          confirm_disable_feature: '%{name} 님의 이메일 소식지 기능을 끌까요? 이 계정의 새 게시물을 이메일로 보내지 않게 됩니다. 사용자는 계정 설정에서 기능을 다시 켤 수 있습니다. 이 기능을 계속 사용할 수 없도록 하려면 역할 설정에서 계정의 권한을 변경하세요.'
+          confirm_remove_subscriber: '%{email} 주소로 %{name} 님의 이메일을 더 이상 보내지 않습니다. 이 작업은 되돌릴 수 없습니다.'
+          consent: 구독자는 이메일로 게시물을 받는 데에만 동의했습니다. 이 목록을 다른 용도로 사용하지 마세요.
+          disabled: 기능이 꺼져 있어 이 목록의 구독자들에게 이메일을 보내지 않습니다.
+          no_access_html: 이 계정에는 더 이상 이 기능을 켤 권한이 없습니다. <a href="%{roles_path}">역할</a>에서 권한을 변경할 수 있습니다.
+      disabled_msg: 이메일 구독 기능을 껐습니다.
+      purged_msg: 이메일 구독 데이터를 모두 삭제하고 있습니다.
+      roles:
+        lead: 다음 역할이 있는 계정은 프로필에서 이 기능을 켤 수 있습니다.
+      setups:
+        show:
+          list:
+            2_feature_explanation: 방문자가 계정의 프로필 페이지에서 구독을 신청하고 이메일 주소를 확인하면, 해당 계정이 새 공개 게시물을 올릴 때마다 이메일로 받아볼 수 있습니다.
+            3_privacy_policy_warning: 서버 관리자는 수집한 개인정보(이메일 주소)에 접근할 수 있습니다. 이 기능을 사용하기 전에 서버의 개인정보처리방침과 이용약관에 이 내용을 반영하세요.
+            4_cost_warning: 호스팅 환경에 따라 이메일 발송에 요금이 부과될 수 있습니다. 서버에서 보내는 이메일이 크게 늘어날 수 있으므로 이 기능을 켜기 전에 호스팅 업체에 문의하세요.
+    fasp:
+      capabilities:
+        activation_msg: 기능을 켰습니다.
+        deactivation_msg: 기능을 껐습니다.
+        disable: 비활성화
+        enable: 활성화
+      providers:
+        capabilities: 지원 기능
+    instances:
+      advisories:
+        title: 구독 중인 중재 목록의 권고
+      content_policies:
+        moderation_subscription: 중재 목록 구독
+    ip_blocks:
+      format_error: 전체 IP 주소 또는 CIDR 블록을 입력하세요.
+    moderation_subscriptions:
+      add_new: 구독 추가
+      advisory_action: '조치: %{action}'
+      advisory_actions:
+        accept: 허용
+        limit: 제한
+        reject: 정지
+      apply_automatically: 권고 자동 적용
+      apply_conditions:
+        always: 항상
+        never: 자동으로 적용하지 않음
+        safely: 기존 팔로우 관계를 끊지 않을 때만
+      apply_conditions_hint:
+        always: 권고된 조치를 항상 자동으로 적용합니다. 전적으로 신뢰하는 목록에만 이 옵션을 사용하세요.
+        never: 권고된 조치를 자동으로 적용하지 않고 매번 제안을 생성합니다.
+        safely: 권고된 조치를 자동으로 적용합니다. 단, 로컬 사용자의 기존 팔로우 관계가 끊어지는 경우에는 제안만 생성합니다.
+      delete: 삭제
+      destroyed_msg: 중재 목록 구독을 삭제했습니다.
+      empty: 아직 구독 중인 중재 목록이 없습니다.
+      last_synced_at: 마지막 동기화 시각
+      list_action: 구독 유형
+      list_actions:
+        accept: 허용 목록
+        default: 혼합 목록(허용 및 차단)
+        reject: 차단 목록
+      list_actions_hint:
+        accept: 조치가 지정되지 않은 항목은 허용합니다. 차단 항목은 무시합니다.
+        default: 조치가 지정되지 않은 항목은 차단합니다. 차단과 허용이 지정된 항목에는 해당 조치를 적용합니다.
+        reject: 조치가 지정되지 않은 항목은 차단합니다. 허용 항목은 무시합니다.
+      list_actions_short:
+        accept: 허용 목록
+        default: 혼합 목록
+        reject: 차단 목록
+      name: 이름
+      new:
+        create: 구독
+        title: 새 중재 목록 구독
+      override_unattributed: 수동 차단 덮어쓰기
+      override_unattributed_hint: 이 구독의 권고를 자동으로 적용할 때 기존 수동 차단의 수준을 높이거나 해당 차단을 이 구독에서 관리하도록 허용합니다.
+      policies:
+        apply_advisories: 권고를 자동으로 적용합니다
+        apply_advisories_safely: 기존 팔로우 관계가 유지되는 권고만 자동으로 적용합니다
+        apply_retractions: 권고 철회를 자동으로 반영합니다
+      priority: 우선순위
+      priority_hint: 중재 목록은 우선순위에 따라 평가합니다. 숫자가 작은 목록이 숫자가 큰 목록보다 우선합니다.
+      retract_automatically: 권고 철회 자동 반영
+      retract_automatically_hint: 구독한 목록에서 항목이 삭제될 때 해당 정책을 철회하거나 완화할 수 있도록 합니다. 자동 철회가 켜져 있으면 우선순위가 낮은 목록에 같은 권고가 있을 때 그 권고를 적용합니다. 자동 철회가 꺼져 있으면 제안만 생성합니다.
+      show:
+        delete_confirm: 이 중재 목록 구독을 삭제할까요?
+        edit: 구독 수정
+        empty: 이 목록에는 아직 권고가 없습니다.
+        title: '중재 목록 구독: %{name}'
+      tabs:
+        logs: 로그
+        subscriptions: 구독
+        suggestions: 제안
+      title: 중재 목록 구독
+      type: 유형
+      types:
+        csv_list: CSV 목록
+      url: URL
+    moderation_subscriptions_logs:
+      title: 중재 목록 구독 로그
+    moderation_suggestions:
+      actions:
+        accept: 허용
+        limit: 제한
+        reject: 정지
+        retract: 현재 정책 철회
+      applied_msg: '%{target_key}에 대한 제안을 적용했습니다.'
+      apply_accept: 허용
+      apply_limit: 제한
+      apply_reject: 정지
+      apply_retract: 철회
+      current_states:
+        accept: 현재 허용됨
+        limit: 현재 제한됨
+        reject: 현재 정지됨
+      description: 구독 중인 중재 목록의 제안이 우선순위 순으로 표시됩니다.
+      destroyed_msg: '%{target_key}에 대한 제안을 기각했습니다.'
+      dismiss: 제안 기각
+      empty: 현재 중재 제안이 없습니다.
+      retracted_msg: '%{target_key}에 대한 정책을 철회했습니다.'
+      suggested_from_html: '%{link}에서 제안함'
+      title: 중재 제안
+      unable_to_apply_msg: '%{target_key}에 대한 제안을 적용할 수 없습니다.'
+    relays:
+      bidirectional: 양방향
+      broadcast: 송신 전용
+      opt_in: 참여 신청
+      opt_out: 참여 해제
+    reports:
+      actions:
+        disable_description_html: 사용자가 계정을 사용할 수 없게 합니다. 계정에 올린 콘텐츠는 그대로 표시됩니다. 나중에 계정 동결을 해제할 수 있습니다. 이 계정에 대한 모든 신고가 종결됩니다.
+        force_sensitive_descption_html: 이 사용자의 모든 미디어 첨부 파일을 민감함으로 표시합니다. 나중에 이 조치를 해제할 수 있습니다. 이 계정에 대한 모든 신고가 종결됩니다.
+        silence_description_html: 기존 팔로워와 이 계정을 직접 찾아보는 사람에게만 계정이 표시되어 노출 범위가 크게 줄어듭니다. 언제든지 제한을 해제할 수 있습니다. 이 계정에 대한 모든 신고가 종결됩니다.
+        suspend_description_html: 계정과 모든 콘텐츠에 접근하거나 상호작용할 수 없게 되며, 이후 계정과 콘텐츠가 삭제됩니다. 30일 이내에는 정지를 해제할 수 있습니다. 이 계정에 대한 모든 신고가 종결됩니다.
+        warn_description_html: 사용자에게 경고만 보냅니다.
+      actions_description_html: 이 신고를 처리할 조치를 선택하세요. 신고된 계정에 제재를 가하면 해당 계정에 보낼 알림 이메일의 내용을 선택할 수 있습니다. 단, 신고 유형이 <strong>스팸</strong>이면 선택할 수 없습니다.
+      summary:
+        account_action_preamble_html:
+          other: 신고 <a href="%{report_path}">#%{report}</a>에서 선택한 게시물 %{count}개
+        action_preambles:
+          disable_html: <strong>@%{acct}</strong> 계정을 <strong>동결</strong>하면 다음 조치가 적용됩니다.
+          none_html: <strong>@%{acct}</strong> 님에게 <strong>경고</strong>하면 다음 조치가 적용됩니다.
+          sensitive_html: <strong>@%{acct}</strong> 계정을 <strong>민감함</strong>으로 <strong>표시</strong>하면 다음 조치가 적용됩니다.
+        actions:
+          disable_html: 사용자가 계정을 사용할 수 없게 합니다. 기존 콘텐츠는 그대로 표시됩니다.
+          none_html: 사용자에게 경고만 보냅니다.
+          sensitive_html: 이 사용자의 모든 미디어 첨부 파일을 민감함으로 표시합니다.
+    server_checks:
+      categories:
+        completed:
+          title: 완료
+        critical:
+          title: 심각
+        error:
+          title: 오류
+        ignored:
+          title: 무시됨
+        suggestion:
+          title: 제안
+        unprocessed:
+          title: 확인 전
+        warning:
+          title: 경고
+      checks:
+        database_schema:
+          error:
+            title: 데이터베이스 스키마를 확인하는 중 오류가 발생했습니다
+          ok:
+            title: 대기 중인 데이터베이스 마이그레이션이 없습니다
+          pending:
+            lead_html: 애플리케이션이 정상적으로 작동하도록 대기 중인 마이그레이션을 실행하세요.
+            title: 대기 중인 데이터베이스 마이그레이션이 있습니다
+          running:
+            title: 서버에서 데이터베이스 스키마를 확인하고 있습니다
+          unprocessed:
+            title: 서버에서 아직 데이터베이스 스키마를 확인하지 않았습니다
+        elastic_search:
+          error:
+            title: Elasticsearch 설정을 확인하는 중 오류가 발생했습니다
+          ok:
+            title: Elasticsearch 설정에 문제가 없습니다
+          pending:
+            lead:
+              analysis_index_mismatch_html: Elasticsearch 인덱스 분석기 설정이 오래되었습니다. <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code> 명령을 실행하세요.
+              cluster_health_red_html: Elasticsearch 클러스터의 상태가 빨간색(red)입니다. 검색 기능을 사용할 수 없습니다.
+              cluster_health_yellow_html: Elasticsearch 클러스터의 상태가 노란색(yellow)입니다. 원인을 확인하세요.
+              index_mismatch_html: Elasticsearch 인덱스 매핑이 오래되었습니다. <code>tootctl search deploy --only=%{mismatched_indexes_str}</code> 명령을 실행하세요.
+              preset_html: Elasticsearch 클러스터에 노드가 여러 개 있지만 마스토돈이 이를 사용하도록 설정되어 있지 않습니다.
+              preset_single_node_html: Elasticsearch 클러스터에 노드가 하나뿐입니다. <code>ES_PRESET</code>을 <code>single_node_cluster</code>로 설정하세요.
+              reset_chewy_html: 설정이 변경되어 Elasticsearch 시스템 인덱스를 갱신해야 합니다. <code>tootctl search deploy --reset-chewy</code> 명령을 실행하세요.
+              running_check_html: Elasticsearch에 연결할 수 없습니다. 실행 중인지 확인하거나 전문 검색을 끄세요.
+              version_check_html: Elasticsearch %{required_version} 버전이 필요하지만 현재 %{running_version} 버전이 실행 중입니다.
+            title: Elasticsearch에 문제가 있습니다
+          running:
+            title: 서버에서 Elasticsearch 설정을 확인하고 있습니다
+          unprocessed:
+            title: 서버에서 아직 Elasticsearch 설정을 확인하지 않았습니다
+        media_privacy:
+          error:
+            title: 서버의 미디어 접근 제한을 확인하는 중 오류가 발생했습니다
+          ok:
+            title: 서버의 미디어 접근이 안전하게 제한되어 있습니다
+          pending:
+            lead:
+              upload_check_privacy_error_html: 웹 서버 설정이 올바르지 않습니다.
+              upload_check_privacy_error_object_storage_html: 객체 저장소 설정이 올바르지 않습니다.
+            title: 사용자의 비공개 미디어가 노출될 위험이 있습니다
+          running:
+            title: 서버에서 비공개 미디어의 접근 제한을 확인하고 있습니다
+          unprocessed:
+            title: 서버에서 아직 비공개 미디어의 접근 제한을 확인하지 않았습니다
+        rules:
+          error:
+            title: 서버 규칙을 확인하는 중 오류가 발생했습니다
+          ok:
+            title: 서버 규칙이 설정되어 있습니다
+          pending:
+            lead_html: 게시된 서버 규칙이 없습니다. 규칙을 명확하게 정하면 사용자가 지켜야 할 사항을 알 수 있고 중재에도 도움이 됩니다.
+            title: 서버 규칙을 설정하세요
+          running:
+            title: 서버에서 규칙을 확인하고 있습니다
+          unprocessed:
+            title: 서버에서 아직 규칙이 있는지 확인하지 않았습니다
+        sidekiq_process:
+          error:
+            title: Sidekiq 설정을 확인하는 중 오류가 발생했습니다
+          ok:
+            title: Sidekiq 설정에 문제가 없습니다
+          pending:
+            lead_html: '%{missing_queues_str} 대기열을 처리하는 Sidekiq 프로세스가 없습니다.'
+            title: Sidekiq 설정을 확인하세요
+          running:
+            title: 서버에서 Sidekiq 설정을 확인하고 있습니다
+          unprocessed:
+            title: 서버에서 아직 Sidekiq 설정을 확인하지 않았습니다
+        software_version:
+          error:
+            title: 소프트웨어 업데이트를 확인하는 중 오류가 발생했습니다
+          ok:
+            title: 마스토돈 서버가 최신 버전입니다
+          pending:
+            lead:
+              patch_html: 버그를 수정한 마스토돈 업데이트가 있습니다.
+              regular_html: 마스토돈의 새 버전이 있습니다.
+              urgent_html: 중요한 마스토돈 업데이트가 있습니다. 최대한 빨리 업데이트하세요.
+            title: 마스토돈 서버를 업데이트하세요
+          running:
+            title: 서버에서 소프트웨어 업데이트가 있는지 확인하고 있습니다
+          unprocessed:
+            title: 서버에서 아직 소프트웨어 업데이트를 확인하지 않았습니다
+      ignore:
+        label: 무시
+      lead: 서버를 안전하고 쾌적하게 운영하고 성능을 유지하기 위한 권장 사항입니다.
+      recommendations:
+        title: 권장 사항
+      restore:
+        label: 복원
+      setup:
+        label: 설정
+      title: 서버 상태
+    settings:
+      crawlers:
+        preamble: 검색 엔진 크롤러처럼 접근 규칙을 준수하는 봇이 마스토돈 서버와 상호작용하는 방식을 설정합니다. 악성 봇은 이 설정을 무시할 수 있으므로 네트워크 수준에서 차단해야 합니다.
+        title: 크롤러 설정
+      external:
+        directory: 서버 디렉터리
+        opt_in_server_directory:
+          description: https://joinmastodon.org/servers 등에 있는 서버 디렉터리에 이 서버를 등록할 수 있도록 합니다.
+          title: 서버 디렉터리에 등록 허용
+        opt_in_server_recommendation:
+          description: 공식 마스토돈 앱 등의 애플리케이션에서 회원가입 시 이 서버를 추천할 수 있도록 합니다.
+          title: 서버 추천 허용
+        preamble: 다른 서비스와 공유할 서버 정보의 범위와 외부에서 이 서버를 찾을 수 있는 방법을 설정합니다.
+        privacy: 개인정보 보호
+        publish_statistics: 통계 발행
+        title: 외부 서비스에서의 검색 및 추천
+      security:
+        authorized_fetch_hint: 다른 서버가 이 서버의 콘텐츠를 가져올 때 인증이 필요한 경우를 설정합니다.
+        authorized_fetch_hints:
+          actors: 프로필 요청 시 인증을 요구하면 각 로컬 계정을 어느 서버에서 조회했는지 추적할 수 있습니다. 이를 통해 계정 삭제를 알릴 때 불필요한 요청을 크게 줄일 수 있습니다. 다만 요청을 추적해야 하고 리버스 프록시가 응답을 캐시할 수 없어 프로필 제공 성능이 소폭 떨어집니다. 일부 연합 서비스와 호환성 문제가 생길 수도 있습니다.
+          all: 모든 요청에 인증을 요구하면 프로필 요청 인증의 장단점에 더해 사용자 차단과 서버 차단을 더 엄격하게 적용할 수 있습니다. 다만 대부분의 요청은 캐시할 수 없으며, 답글 전달 기능이 꺼져 답글의 도달 범위도 줄어듭니다.
+          none: 꼭 필요한 경우에만 인증을 요구하면 리버스 프록시가 더 많은 요청을 캐시할 수 있습니다. 이 옵션은 나중에 삭제될 수 있으므로 다른 옵션에서 문제가 발생할 때만 사용하세요.
+        authorized_fetch_modes:
+          actors: 프로필과 비공개 콘텐츠를 요청할 때
+          all: 모든 요청에
+          none: 비공개 콘텐츠를 요청할 때만
+    software_updates:
+      nearing_eol: 현재 사용 중인 버전 계열의 지원이 %{date}에 종료됩니다. 업데이트를 고려하세요.
+      unsupported_branch: 현재 사용 중인 버전 계열은 지원이 종료되었습니다. 최대한 빨리 업데이트하세요.
+    trends:
+      links:
+        usage_comparison:
+          other: 오늘 %{count}회 공유됨 (어제 %{yesterday}회)
+      tags:
+        usage_comparison:
+          other: 오늘 %{count}회 사용됨 (어제 %{yesterday}회)
+    warning_presets:
+      dropdown:
+        all_actions: 모든 조치
+        delete: 삭제
+        disable: 동결
+        mark_as_sensitive: 민감함으로 설정
+        none: 경고
+        sensitive: 민감함
+        silence: 제한
+        suspend: 정지
+      edit_preset: 저장된 답변 수정
+      empty: 아직 저장한 답변이 없습니다.
+      navigation_title: 저장된 답변
+      title: 저장된 중재 답변
+  admin_mailer:
+    end_of_support_out_of_support_warning:
+      body: 서버에서 사용 중인 마스토돈 버전은 지원이 종료되었습니다. 최대한 빨리 업데이트하세요.
+      subject: '%{instance}에서 사용 중인 마스토돈 %{branch}의 지원이 종료되었습니다'
+    end_of_support_three_months_warning:
+      body: 서버에서 사용 중인 마스토돈 버전의 지원이 3개월 후에 종료됩니다. 그 전에 새 버전 계열로 업데이트하는 것을 고려하세요.
+      subject: '%{instance}에서 사용 중인 마스토돈 %{branch}의 지원이 3개월 후에 종료됩니다'
+    end_of_support_two_weeks_warning:
+      body: 서버에서 사용 중인 마스토돈 버전의 지원이 2주 후에 종료됩니다. 그 전에 새 버전 계열로 업데이트하세요.
+      subject: '%{instance}에서 사용 중인 마스토돈 %{branch}의 지원이 2주 후에 종료됩니다'
+    new_moderation_suggestions:
+      body: 서버에서 구독 중인 중재 목록에 새 제안이 올라왔습니다.
+      subject: '%{instance}에 새 중재 제안이 있습니다'
+    new_pending_accounts:
+      body: '%{instance}에 새 계정이 생성되었습니다. 이 서버는 중재자가 가입을 승인한 뒤에 확인 이메일을 보내도록 설정되어 있어 아래 계정들은 아직 이메일 주소를 인증할 수 없었습니다. 계정 정보를 검토하고 가입 신청을 승인하거나 거절하세요.'
+      subject: '%{instance}에 검토를 기다리는 새 계정이 있습니다'
+  auth:
+    setup:
+      correct_email: 주소 수정
+      email_settings_hint_wait_html: 가입 신청을 검토하고 있습니다. 곧 %{email} 주소로 이메일이 도착하면 안에 있는 링크를 눌러 마스토돈을 시작하세요.
+      title_wait: 받은편지함을 확인하세요
+      wrong_email: 이메일 주소를 잘못 입력하셨나요?
+      wrong_email_below_hint_html: 아래에서 이메일 주소를 수정할 수 있습니다.
+  color_theme:
+    cyan: 청록
+    indigo: 남색
+    lime: 라임
+    orange: 주황
+    pink: 분홍
+  deletes:
+    confirm_username: 사용자명 확인
+    confirm_username_hint_html: 삭제하려는 계정이 맞는지 확인하기 위해 <code>%{username}</code>을 입력하세요.
+    title: '%{acct} 계정 삭제'
+  disputes:
+    strikes:
+      appeal_handled_by: 이의 제기를 처리한 사람
+  doorkeeper:
+    authorizations:
+      require_reauth:
+        log_out_and_continue: 로그아웃하고 계속하기
+        prompt_html: 현재 <strong>%{handle}</strong> 계정으로 로그인되어 있습니다. 계속하려면 로그아웃하세요.
+        title: 다시 인증해야 합니다
+    errors:
+      messages:
+        invalid_code_challenge_method:
+          other: code_challenge_method 값은 %{challenge_methods} 중 하나여야 합니다.
+  edit_profile:
+    privacy_redesign_body: 이제 프로필에서 직접 팔로잉과 팔로워 목록의 공개 여부를 설정할 수 있습니다.
+  email_subscription_mailer:
+    confirmation:
+      instructions_to_confirm: '%{name} (@%{acct}) 님이 새 게시물을 올릴 때 이메일로 받아보려면 구독을 확인하세요.'
+      instructions_to_ignore: 이 이메일을 받은 이유를 모르겠다면 삭제해도 됩니다. 위 링크를 누르지 않으면 구독이 시작되지 않습니다.
+    notification:
+      footer:
+        privacy_html: 이 이메일은 마스토돈 서버 %{domain}에서 보냈습니다. 이 서버가 개인정보를 처리하는 방법은 <a href="%{privacy_policy_path}">개인정보처리방침</a>에서 확인하세요.
+        reason_for_email_html: '%{name} 님의 새 게시물을 이메일로 받아보도록 신청하셨습니다. 그만 받아보시겠어요? <a href="%{unsubscribe_path}">구독 해지</a>'
+      interact_with_this_post:
+        other: 게시물에 반응하거나 다른 게시물도 살펴보세요.
+  email_subscriptions:
+    confirmations:
+      show:
+        success_html: 이제 %{name} 님이 새 게시물을 올리면 이메일로 받아볼 수 있습니다. 이메일이 스팸 폴더로 가지 않도록 연락처에 %{sender} 주소를 추가하세요.
+  errors:
+    go_home: 홈으로 이동
+  flavours:
+    glitch:
+      description: 글리치 서버의 기본 인터페이스입니다.
+      name: 글리치 에디션
+    vanilla:
+      description: 기본 마스토돈 서버에서 사용하는 인터페이스입니다. 글리치 전용 기능 중 일부는 지원되지 않을 수 있습니다.
+      name: 바닐라 마스토돈
+  imports:
+    errors:
+      no_data: 파일에 선택한 가져오기 유형에 맞는 데이터가 없습니다.
+      over_rows_processing_limit:
+        other: 행 수가 %{count}개를 초과합니다.
+      status_not_found_warning: 일부 필터가 이 서버에 알려지지 않은 특정 게시물을 숨기도록 설정되어 있습니다. 나중에 서버가 해당 게시물을 발견하더라도 자동으로 필터링되지 않습니다.
+    overwrite_preambles:
+      custom_filters_html:
+        other: <strong>%{filename}</strong> 파일의 내용으로 <strong>기존 필터를 교체</strong>합니다. 새 필터 목록에 <strong>최대 %{count}개</strong>가 추가됩니다.
+  migrations:
+    on_cooldown:
+      other: 당신은 최근에 이미 계정을 이동했습니다. 이 기능은 %{count}일 후에 다시 이용 가능합니다.
+  notifications:
+    moderation_emails: 중재 관련 이메일 알림
+  number:
+    human:
+      decimal_units:
+        units:
+          unit: ''
+  otp_authentication:
+    delete: 삭제
+    delete_confirmation: 2단계 인증 수단에서 인증 앱을 삭제할까요?
+  privacy:
+    email_subscriptions_hint_html: 로그인하지 않은 방문자에게 보이는 이메일 구독 양식을 프로필에 추가합니다. 방문자가 이메일 주소를 입력하고 구독에 동의하면 마스토돈이 새 공개 게시물을 이메일로 보냅니다.
+    relays_hint_html: 미리 설정된 릴레이를 통해 공개 게시물을 연합우주의 더 많은 사람에게 전달하도록 선택할 수도 있습니다.
+    view_relays: 릴레이 관리
+  relay_preferences:
+    explanation_html: '%{domain}에서 연결할 수 있는 릴레이 목록입니다. <strong>연합우주의 릴레이를 통해 더 많은 사람에게 공개 게시물을 알릴 수 있습니다.</strong> 공유를 신청하면 해당 릴레이에 <strong>공개</strong> 게시물이 전달되며, 릴레이는 이를 다시 공유할 수 있습니다. 공개 범위가 다른 게시물은 릴레이에 보내지 않습니다.'
+    opt_in: 공유 신청
+    relay: 릴레이
+    title: 릴레이 설정
+  scheduled_statuses:
+    over_daily_limit:
+      other: 오늘 예약할 수 있는 게시물 수(%{count}개)를 초과했습니다.
+    over_total_limit:
+      other: 예약할 수 있는 전체 게시물 수(%{count}개)를 초과했습니다.
+  settings:
+    flavours_hint_html: 다른 인터페이스는 설정의 <a href="%{path}">풍미</a>에서 선택할 수 있습니다.
+  simple_form:
+    hints:
+      account_warning_preset:
+        action_category: 이 답변을 사용할 중재 조치를 선택하세요. 여러 조치에 사용할 수 있다면 ‘모든 조치’를 선택하세요.
+      admin_account_action:
+        include_rule_violations: 중재 조치의 사유가 된 규칙 위반 사항을 이메일에 포함합니다.
+        text: 선택 사항입니다. 게시물에서 쓰는 서식을 사용할 수 있습니다. 입력한 내용은 저장된 답변 아래에 표시됩니다.
+        warning_preset: 선택 사항입니다. 저장된 답변 끝에 직접 쓴 내용을 덧붙일 수 있습니다.
+        warning_preset_explanation: 아직 저장한 답변이 없습니다. 자주 쓰는 메시지를 저장해 두면 신고를 처리할 때 다시 사용할 수 있습니다.
+      form_admin_settings:
+        custom_robots_html: <a href="%{path}">작성 문법</a>
+        override_robots: 접근 규칙을 준수하는 봇에 적용할 규칙을 직접 설정할 수 있습니다.
+        postpone_confirmation_emails: 이 설정을 켜면 가입 승인을 기다리는 계정에는 승인 후에만 확인 이메일을 보냅니다. 사용자는 이메일이 언제 발송되는지 알 수 없는 상태에서 정해진 시간 안에 이메일 주소를 인증해야 하므로 가입이 불편해질 수 있습니다. 또한 마스토돈이 승인 전에 잘못된 이메일 주소를 걸러낼 수 없어 중재자의 업무가 늘어날 수 있습니다.
+      relay:
+        acct: 사용자명@도메인 형식으로 입력하세요.
+        direction: 릴레이에 참여할 방식을 선택하세요.
+        directions:
+          bidirectional: 릴레이로 게시물을 보내고 릴레이의 다른 참여자가 보내는 콘텐츠도 받습니다.
+          broadcast: 릴레이로 게시물을 보내기만 합니다.
+        requires_opt_in: 이 릴레이에 공유를 신청한 사용자의 게시물만 보냅니다.
+    labels:
+      account_warning_preset:
+        action_category: 중재 조치 지정
+        text: 답변 내용
+      admin_account_action:
+        canned_response_back_link: 저장된 답변 관리
+        include_rule_violatins: 신고된 규칙 위반 사항 포함
+        include_rule_violations: 신고된 규칙 위반 사항 포함
+        text: 직접 작성한 답변
+        types:
+          all_actions: 모든 조치
+        warning_preset_id: 저장된 답변
+      defaults:
+        setting_color_scheme: 모드
+        setting_display_own_boosts: 홈 피드에 내 부스트 표시
+        setting_display_own_posts: 홈 피드에 내 게시물 표시
+        setting_show_stats_in_feed: 피드에 게시물 반응 수 표시
+        setting_split_default_privacy_discoverable: 내 게시물이 공개 피드와 검색 결과에 표시되도록 허용
+        setting_theme_color: 테마 색
+        sign_in_token_resend: 보안 코드 다시 보내기
+      form_admin_settings:
+        custom_robots: 사용자 지정 robots.txt
+        override_robots: 기본 robots.txt 재정의
+        postpone_confirmation_emails: 가입 승인 후에 확인 이메일 보내기
+      notification_emails:
+        moderation_suggestions: 자동 중재 제안이 들어왔을 때
+      relay:
+        acct: 릴레이의 계정 주소
+        direction: 참여 방식
+        directions:
+          bidirectional: 양방향
+          broadcast: 송신 전용
+        requires_opt_in: 사용자가 직접 참여를 신청해야 함
+  unsubscriptions:
+    create:
+      user:
+        confirmation_html: 이제 %{domain}의 마스토돈에서 보내는 %{type} 수신이 해제되었습니다.
+    show:
+      email_subscription:
+        confirmation_html: 이 계정이 새 게시물을 올려도 더 이상 이메일을 받지 않게 됩니다.
+      user:
+        confirmation_html: '%{domain}의 마스토돈에서 보내는 %{type} 수신을 중단하게 됩니다.'
+  user_mailer:
+    sign_in_token:
+      change_password: 비밀번호를 변경
+      details: 로그인 시도의 세부 정보입니다.
+      explanation: 오랫동안 사용하지 않은 계정에서 로그인 시도가 감지되었습니다. 본인이 맞다면 로그인 확인 화면에 아래 보안 코드를 입력하세요.
+      further_actions: 본인이 아니라면 비밀번호를 변경하고 2단계 인증을 켜세요. 아래에서 설정할 수 있습니다.
+      further_actions_html: 본인이 아니라면 즉시 %{action}하고 2단계 인증을 켜서 계정을 보호하세요.
+      subject: 로그인 시도를 확인해 주세요
+      title: 로그인 시도
+  users:
+    generic_access_help_html: 계정에 접근할 수 없나요? %{email} 주소로 문의해 도움을 받으세요.
+    inactive_sign_in_confirmation: 마지막 로그인 후 시간이 오래 지나 본인 확인을 위한 보안 코드를 이메일 주소로 보냅니다.
+    inactive_sign_in_title: 보안 코드를 확인해 주세요
+    invalid_sign_in_token: 보안 코드가 올바르지 않습니다.

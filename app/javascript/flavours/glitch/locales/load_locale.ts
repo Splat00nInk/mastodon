@@ -1,5 +1,7 @@
 import { Semaphore } from 'async-mutex';
 
+import { loadLocaleMessages } from '@/locales/load_messages';
+
 import type { LocaleData } from './global_locale';
 import { isLocaleLoaded, setLocale } from './global_locale';
 
@@ -35,8 +37,6 @@ export async function loadLocale() {
     if (!upstreamLocaleFile)
       throw new Error('Could not load the upstream locale JSON file');
 
-    const { default: upstreamLocaleData } = await upstreamLocaleFile();
-
     // If there is no locale file, then fallback to english
     const localeFile = Object.hasOwn(localeFiles, `./${locale}.json`)
       ? localeFiles[`./${locale}.json`]
@@ -44,8 +44,13 @@ export async function loadLocale() {
 
     if (!localeFile) throw new Error('Could not load the locale JSON file');
 
-    const { default: localeData } = await localeFile();
-
-    setLocale({ messages: { ...upstreamLocaleData, ...localeData }, locale });
+    setLocale({
+      messages: await loadLocaleMessages(
+        locale,
+        upstreamLocaleFile,
+        localeFile,
+      ),
+      locale,
+    });
   });
 }

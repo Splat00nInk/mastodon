@@ -184,7 +184,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
             <NavigationLink to='/bookmarks' icon={BookmarkSimpleIcon}>
               {birdUi ? (
                 <FormattedMessage
-                  id='navigation_bar.bookmarks'
+                  id='column.bookmarks'
                   defaultMessage='Bookmarks'
                 />
               ) : (

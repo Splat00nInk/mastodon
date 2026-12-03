@@ -67,7 +67,7 @@ export const NavigationAccountCardAndMenu: React.FC = () => {
             variant='ghost'
           >
             <FormattedMessage
-              id='tabs_bar.account_settings'
+              id='disabled_account_banner.account_settings'
               defaultMessage='Account settings'
             />
           </MenuTrigger>
