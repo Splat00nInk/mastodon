@@ -118,6 +118,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
   return (
     <div className={classes.actions}>
       <Button
+        data-status-action='reply'
         size='sm'
         clipPadding
         variant='ghost'
@@ -133,6 +134,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
       </StatusReblogButton>
 
       <ToggleButton
+        data-status-action='favourite'
         size='sm'
         variant='ghost'
         active={like.active}
@@ -155,6 +157,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
 
       {isPublic && (
         <IconButton
+          data-status-action='share'
           size='sm'
           variant='ghost'
           icon={ShareNetworkIcon}
@@ -165,6 +168,7 @@ export const StatusActionBar: React.FC<StatusActionBarProps> = ({
       )}
 
       <ToggleIconButton
+        data-status-action='bookmark'
         size='sm'
         variant='ghost'
         active={bookmark.active}
@@ -219,6 +223,7 @@ export const StatusReblogButton: React.FC<{
   if (quickBoosting) {
     return (
       <ToggleButton
+        data-status-action='boost'
         size='sm'
         variant='ghost'
         active={boost.active}
@@ -241,6 +246,7 @@ export const StatusReblogButton: React.FC<{
     <Menu onOpen={preventMenuOpenOnShiftClick}>
       <MenuTrigger
         as={ToggleButton}
+        data-status-action='boost'
         size='sm'
         variant='ghost'
         active={boost.active}
@@ -317,6 +323,7 @@ const StatusActionMenu: React.FC<{
     <Menu onOpen={onOpen}>
       <MenuTrigger
         as={IconButton}
+        data-status-action='menu'
         size='sm'
         variant='ghost'
         icon={DotsThreeIcon}

@@ -1,0 +1,9 @@
+// Filtered post / Content warnings
+.layout-single-column,
+.layout-multiple-columns {
+  // Fix load more icon dimensions
+  .load-more .icon {
+    height: 16px;
+    width: 20px;
+  }
+}

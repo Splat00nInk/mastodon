@@ -1,0 +1,50 @@
+// Visual indicator about direct messages
+.layout-single-column,
+.layout-multiple-columns {
+  // @source https://github.com/mastodon/mastodon/issues/22158#issuecomment-1353661031 */
+  .notification-ungrouped--direct {
+    position: relative;
+  }
+
+  .notification-ungrouped--mention.notification-ungrouped--direct::after {
+    border-left: 20px solid transparent;
+    border-top: 20px solid var(--color-accent);
+
+    // Add a ribbon to the corner
+    content: '';
+    height: 0;
+    position: absolute;
+    right: 0;
+
+    // Sit on the post card, below the spacing left by the hidden header
+    top: var(--space-4);
+    width: 0;
+  }
+
+  // Private message conversations
+  .conversation .status__action-bar {
+    padding-left: 0;
+  }
+
+  // Hide default left border on unread conversations
+  .conversation.unread::before {
+    border-inline-start: 0;
+  }
+
+  // Unread conversation - background and ribbon
+  .conversation.unread {
+    background: var(--color-bg-brand-softest);
+    position: relative;
+  }
+
+  .conversation.unread::after {
+    border-left: 20px solid transparent;
+    border-top: 20px solid var(--color-accent);
+    content: '';
+    height: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 0;
+  }
+}

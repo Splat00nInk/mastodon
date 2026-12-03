@@ -1,0 +1,13 @@
+// New onboarding in /start
+.layout-single-column,
+.layout-multiple-columns {
+  .column-back-button,
+  .account__section-headline {
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .column-back-button {
+    border-top: 0;
+  }
+}

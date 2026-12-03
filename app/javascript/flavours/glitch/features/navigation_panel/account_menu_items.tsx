@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { FormattedMessage } from 'react-intl';
 
 import {
+  DotsThreeIcon,
   UserIcon,
   GearIcon,
   CirclesFourIcon,
@@ -20,13 +21,18 @@ import {
 import { openModal } from '@/flavours/glitch/actions/modal';
 import { Avatar } from '@/flavours/glitch/components/avatar';
 import { Badge } from '@/flavours/glitch/components/badge';
+import { IconButton } from '@/flavours/glitch/components/button';
 import { DisplayName } from '@/flavours/glitch/components/display_name';
 import { useAccountHandle } from '@/flavours/glitch/components/display_name/default';
 import {
   LockupContent,
+  LockupLink,
   LockupWrapper,
 } from '@/flavours/glitch/components/lockup';
 import {
+  Menu,
+  MenuList,
+  MenuTrigger,
   MenuItem,
   MenuItemDivider,
   MenuItemGroup,
@@ -38,6 +44,50 @@ import { domain } from '@/flavours/glitch/initial_state';
 import { useAppDispatch } from '@/flavours/glitch/store';
 
 import classes from './account_menu_items.module.scss';
+
+export const NavigationAccountCardAndMenu: React.FC = () => {
+  const { accountId } = useIdentity();
+  const account = useAccount(accountId);
+  const handle = useAccountHandle(account);
+  const accountBasePath = `/@${account?.acct}`;
+
+  if (!accountId) {
+    return null;
+  }
+
+  return (
+    <LockupWrapper
+      icon={<Avatar account={account} size={32} />}
+      sideContent={
+        <Menu type='navigation'>
+          <MenuTrigger
+            as={IconButton}
+            icon={DotsThreeIcon}
+            size='sm'
+            variant='ghost'
+          >
+            <FormattedMessage
+              id='tabs_bar.account_settings'
+              defaultMessage='Account settings'
+            />
+          </MenuTrigger>
+          <MenuList placement='top' offset={12} strategy='fixed' minWidth={220}>
+            <AccountMenuItems />
+          </MenuList>
+        </Menu>
+      }
+      className={classes.root}
+    >
+      <LockupLink
+        to={accountBasePath}
+        subtitle={handle}
+        className={classes.accountLink}
+      >
+        <DisplayName variant='simple' account={account} />
+      </LockupLink>
+    </LockupWrapper>
+  );
+};
 
 export const AccountMenuItems: React.FC<{
   context?: 'default' | 'mobile';

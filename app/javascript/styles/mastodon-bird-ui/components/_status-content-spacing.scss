@@ -1,0 +1,11 @@
+// Status content paragraph spacing
+.layout-single-column,
+.layout-multiple-columns {
+  .status__content p {
+    margin-bottom: 18px;
+  }
+
+  .status__content p:last-child {
+    margin-bottom: 0;
+  }
+}

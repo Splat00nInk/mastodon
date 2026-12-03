@@ -54,6 +54,7 @@ class InitialStateSerializer < ActiveModel::Serializer
       store[:show_trends]       = Setting.trends && object_account_user.setting_trends
       store[:visible_reactions] = object_account_user.setting_visible_reactions
       store[:emoji_style]       = object_account_user.settings['web.emoji_style']
+      store[:composer_position] = object_account_user.settings['web.composer_position']
       store[:display_own_boosts] = object_account_user.setting_display_own_boosts
       store[:display_own_posts] = object_account_user.setting_display_own_posts
       store[:show_stats_in_feed] = object_account_user.settings['web.show_stats_in_feed']

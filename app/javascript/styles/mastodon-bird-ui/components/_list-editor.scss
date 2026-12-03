@@ -1,0 +1,9 @@
+// List editor and adder
+.layout-single-column,
+.layout-multiple-columns {
+  // Search icon fix for v4.4.0-rc.1-2025-07-01 changes
+  .search__icon-wrapper {
+    right: 0;
+    top: 0;
+  }
+}

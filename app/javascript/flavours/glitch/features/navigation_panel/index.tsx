@@ -1,6 +1,11 @@
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
 import {
+  HouseIcon,
+  BellIcon,
+  ChatCircleDotsIcon,
+  MagnifyingGlassIcon,
+  PenNibIcon,
   RssSimpleIcon,
   BookmarkSimpleIcon,
   PlusIcon,
@@ -8,10 +13,10 @@ import {
   GavelIcon,
   ShieldStarIcon,
   CompassIcon,
-  MagnifyingGlassIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react';
 
+import { Button } from '@/flavours/glitch/components/button';
 import { Callout } from '@/flavours/glitch/components/callout/redesign';
 import { FOCUS_TARGET } from '@/flavours/glitch/components/navigation_focus_target';
 import { useScrollSensor } from '@/flavours/glitch/hooks/useScrollSensor';
@@ -25,12 +30,16 @@ import {
   canManageReports,
   canViewAdminDashboard,
 } from '@/flavours/glitch/permissions';
+import { isBirdUiEnabled } from '@/flavours/glitch/utils/bird_ui';
 import { invokeVirtualIosKeyboard } from '@/flavours/glitch/utils/invoke_virtual_ios_keyboard';
 
+import { NavigationAccountCardAndMenu } from './account_menu_items';
 import { CollapsedNavigationPanel } from './collapsed';
 import { FooterLinks } from './footer_links';
 import { NavigationHeader } from './header';
 import {
+  useNotificationsCount,
+  useNavigationComposer,
   useCustomFeeds,
   useFollowedHashtags,
   useFollowRequestsCount,
@@ -97,6 +106,9 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
   const intl = useIntl();
   const { signedIn, permissions } = useIdentity();
 
+  const birdUi = isBirdUiEnabled();
+  const { openComposer, composerPlacement } = useNavigationComposer();
+
   const isManager = canManageReports(permissions);
   const isAdmin = canViewAdminDashboard(permissions);
   const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
@@ -113,7 +125,18 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
       placement: 'bottom',
     });
 
-  const explore = trendsEnabled ? (
+  const explore = birdUi ? (
+    <NavigationLink
+      to={{
+        pathname: trendsEnabled ? '/explore' : '/search',
+        state: { focusTarget: FOCUS_TARGET.SEARCH },
+      }}
+      icon={MagnifyingGlassIcon}
+      onClick={handleSearchLinkClick}
+    >
+      <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
+    </NavigationLink>
+  ) : trendsEnabled ? (
     <NavigationLink to='/explore' icon={CompassIcon}>
       <FormattedMessage id='tabs_bar.explore' defaultMessage='Explore' />
     </NavigationLink>
@@ -145,19 +168,53 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
         onToggleCollapsed={onToggleCollapsed}
         shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
         mode={mode}
+        birdUi={birdUi}
+        onCompose={openComposer}
       />
       {signedIn && (
         <>
           {transientSingleColumn && <TransientSingleColumnCallout />}
           <ul className={classes.list}>
+            {birdUi && (
+              <NavigationLink to='/home' icon={HouseIcon}>
+                <FormattedMessage id='tabs_bar.home' defaultMessage='Home' />
+              </NavigationLink>
+            )}
             {explore}
             {publicFeeds}
+            {birdUi && <BirdNotificationsLink />}
+            {birdUi && <BirdChatLink />}
             <NavigationLink to='/bookmarks' icon={BookmarkSimpleIcon}>
-              <FormattedMessage
-                id='navigation_bar.saved_posts'
-                defaultMessage='Saved Posts'
-              />
+              {birdUi ? (
+                <FormattedMessage
+                  id='navigation_bar.bookmarks'
+                  defaultMessage='Bookmarks'
+                />
+              ) : (
+                <FormattedMessage
+                  id='navigation_bar.saved_posts'
+                  defaultMessage='Saved Posts'
+                />
+              )}
             </NavigationLink>
+
+            {birdUi && composerPlacement !== 'sidebar' && (
+              <li>
+                <Button
+                  leadingIcon={PenNibIcon}
+                  onClick={openComposer}
+                  variant='solid'
+                  color='accent'
+                  size='md'
+                  className={classes.newPostButton}
+                >
+                  <FormattedMessage
+                    id='tabs_bar.publish'
+                    defaultMessage='New Post'
+                  />
+                </Button>
+              </li>
+            )}
             {followRequestsCount > 0 && (
               <NavigationLink
                 to='/follow_requests'
@@ -253,6 +310,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
           </ul>
 
           <footer className={classes.footer}>
+            {birdUi && mode === 'static' && <NavigationAccountCardAndMenu />}
             <FooterLinks multiColumn={multiColumn} />
           </footer>
         </>
@@ -334,3 +392,25 @@ export function handleSearchLinkClick() {
   // focused synchronously.
   invokeVirtualIosKeyboard();
 }
+
+const BirdNotificationsLink: React.FC = () => {
+  const count = useNotificationsCount();
+  return (
+    <NavigationLink to='/notifications' icon={BellIcon} badgeCount={count}>
+      <FormattedMessage
+        id='tabs_bar.notifications'
+        defaultMessage='Notifications'
+      />
+    </NavigationLink>
+  );
+};
+
+const BirdChatLink: React.FC = () => (
+  <NavigationLink to='/conversations' icon={ChatCircleDotsIcon}>
+    <FormattedMessage
+      id='tabs_bar.messages'
+      defaultMessage='Messages'
+      description='Message refers to a direct message. For languages where this is confusing, "chat" or "direct message" can be used.'
+    />
+  </NavigationLink>
+);

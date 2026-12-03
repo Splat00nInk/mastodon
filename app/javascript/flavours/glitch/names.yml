@@ -5,7 +5,8 @@ en:
       name: Glitch Edition
   skins:
     glitch:
-      default: Default
+      default: Bird UI (Default)
+      mastodon: Mastodon
 cs:
   flavours:
     glitch:
@@ -38,3 +39,8 @@ ja:
   skins:
     glitch:
       default: デフォルト
+ko:
+  skins:
+    glitch:
+      default: 유사 트위터 (기본)
+      mastodon: 마스토돈

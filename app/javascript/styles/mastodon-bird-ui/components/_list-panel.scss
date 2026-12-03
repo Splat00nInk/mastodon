@@ -1,0 +1,50 @@
+// List panel, mobile search, compact compose button, responsive breakpoints
+.layout-single-column,
+.layout-multiple-columns {
+  // Lists render over the trends section on short viewports, so they carry the
+  // panel background themselves and drop the trailing gap under each link (#193)
+  .navigation-panel__list-panel__items {
+    background-color: var(--color-bg);
+  }
+
+  .navigation-panel__list-panel__items .column-link:not(:last-child) {
+    padding-bottom: 0;
+  }
+
+  .lists__item__title span {
+    color: var(--color-fg);
+  }
+
+  @media (width <= 600px) {
+    .status.status--is-quote {
+      --font-size: 14px;
+      --font-size-smaller: 12px;
+    }
+  }
+
+  @media (width >= 1175px) {
+    .navigation-panel {
+      margin-right: -20px;
+      padding-left: 0 !important;
+      padding-right: 10px;
+    }
+  }
+
+  @media (width >= 1175px) {
+    .ui__header {
+      margin-right: -2px;
+    }
+  }
+
+  // Truncate too long unfollow buttons and texts beside it so they don't overlap in notifications
+  @media (width <= 600px) {
+    .notification .account__relationship > .button,
+    .notification__report__actions .button {
+      max-width: 24vw;
+    }
+
+    .notification__message > span > span {
+      max-width: 50vw;
+    }
+  }
+}

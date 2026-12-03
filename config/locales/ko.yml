@@ -1250,8 +1250,22 @@ ko:
     empty: 별칭이 없습니다.
     hint_html: 다른 계정에서 이 계정으로 옮기길 원하는 경우, 여기에서 별칭을 만들 수 있습니다, 기존 계정의 팔로워를 이쪽으로 옮기고 싶은 경우 필요한 과정입니다. 이 행동 자체는 <strong>해롭지 않고 되돌리기가 가능합니다</strong>.<strong>계정 이주는 이전 계정에서 착수하게 됩니다</strong>
     remove: 별칭 연결 끊기
+  color_theme:
+    bird_blue: 파랑
+    bird_green: 초록
+    bird_orange: 주황
+    bird_pink: 분홍
+    bird_purple: 보라
+    bird_yellow: 노랑
   appearance:
     advanced_settings: 고급 설정
+    composer_position:
+      label: 툿 작성창 위치
+      hint: 유사 트위터 테마의 PC 화면에 적용됩니다. 우측 작성창은 검색창 아래에 표시되며, 공간이 부족하면 홈 타임라인 위쪽에 표시됩니다. 모바일과 고급 웹 인터페이스에서는 기존 작성창을 사용합니다.
+      options:
+        sidebar: 타임라인 우측, 검색창 아래 (기본값)
+        top: 홈 타임라인 위쪽
+        popup: 타임라인 하단 팝업 (순정 마스토돈 스타일)
     animations_and_accessibility: 애니메이션과 접근성
     boosting_preferences: 부스팅 설정
     boosting_preferences_info_html: "<strong>팁:</strong> 설정에 관계 없이 %{icon}을 <kbd>시프트</kbd>+<kbd>클릭</kbd>하여 곧바로 부스트할 수 있습니다."

@@ -1,0 +1,13 @@
+// Logo
+.layout-single-column,
+.layout-multiple-columns {
+  .column-link.column-link--logo {
+    background-image: var(--logo);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 32px auto;
+    height: 50px;
+    padding: 0;
+    width: 50px;
+  }
+}

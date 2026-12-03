@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { defineMessages, FormattedMessage, useIntl } from 'react-intl';
 
@@ -29,14 +29,13 @@ import {
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { useIdentity } from '@/mastodon/identity_context';
 import { trendsEnabled } from '@/mastodon/initial_state';
-import { openNewComposer } from '@/mastodon/reducers/slices/composer';
-import { useAppDispatch } from '@/mastodon/store';
 
 import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
 import { handleSearchLinkClick } from '.';
 import classes from './collapsed.module.scss';
 import {
+  useNavigationComposer,
   useCustomFeeds,
   useFollowedHashtags,
   useFollowRequestsCount,
@@ -68,18 +67,14 @@ export const CollapsedNavigationPanel: React.FC<{
   shouldFocusToggleButtonRef?: React.RefObject<boolean>;
 }> = ({ multiColumn, onToggleCollapsed, shouldFocusToggleButtonRef }) => {
   const intl = useIntl();
+  const { openComposer, composerPlacement } = useNavigationComposer();
   const { signedIn } = useIdentity();
-  const dispatch = useAppDispatch();
   const { customFeeds } = useCustomFeeds();
   const { followedHashtags } = useFollowedHashtags();
 
   const publicFeedsLink = usePublicFeedsLink();
   const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
   const hasFollowRequests = followRequestsCount > 0;
-
-  const openComposer = useCallback(() => {
-    dispatch(openNewComposer({ type: 'post' }));
-  }, [dispatch]);
 
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -143,18 +138,23 @@ export const CollapsedNavigationPanel: React.FC<{
           />
         </li>
 
-        <li className={classes.itemWithBottomBorder}>
-          <IconButton
-            icon={PenNibIcon}
-            onClick={openComposer}
-            variant='solid'
-            color='accent'
-            size='md'
-            tooltipPlacement={tooltipPlacement}
-          >
-            <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
-          </IconButton>
-        </li>
+        {composerPlacement !== 'sidebar' && (
+          <li className={classes.itemWithBottomBorder}>
+            <IconButton
+              icon={PenNibIcon}
+              onClick={openComposer}
+              variant='solid'
+              color='accent'
+              size='md'
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage
+                id='tabs_bar.publish'
+                defaultMessage='New Post'
+              />
+            </IconButton>
+          </li>
+        )}
 
         {trendsEnabled && (
           <li>

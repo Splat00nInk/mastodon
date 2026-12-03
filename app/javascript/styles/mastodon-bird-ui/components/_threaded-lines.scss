@@ -1,0 +1,13 @@
+// Threaded lines
+.layout-single-column,
+.layout-multiple-columns {
+  .detailed-status {
+    background-color: transparent;
+    border-top: 0;
+  }
+
+  .status--in-thread .status__action-bar,
+  .status--in-thread .status__content {
+    padding-left: 6px;
+  }
+}

@@ -6,8 +6,10 @@ import { Helmet } from '@unhead/react/helmet';
 
 import { Column } from '@/mastodon/components/column';
 import { ColumnHeader } from '@/mastodon/components/column_header';
+import { useBreakpoint } from '@/mastodon/features/ui/hooks/useBreakpoint';
 import { useConfirmBeforePageClose } from '@/mastodon/hooks/useConfirmBeforePageClose';
 import { selectComposerIsChanged } from '@/mastodon/reducers/slices/composer';
+import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
 import { mountCompose, unmountCompose } from 'mastodon/actions/compose';
 import { useAppDispatch, useAppSelector } from 'mastodon/store';
 
@@ -16,6 +18,7 @@ import { ComposeForm } from './form';
 const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
+  const isMobile = useBreakpoint('openable');
   const isComposerChanged = useAppSelector(selectComposerIsChanged);
 
   useConfirmBeforePageClose(isComposerChanged);
@@ -38,7 +41,12 @@ const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
       <ColumnHeader withBackButton title={title} />
 
       <div className='scrollable scrollable--flex'>
-        <ComposeForm autoFocus headless />
+        <ComposeForm
+          autoFocus
+          headless
+          inline={isBirdUiEnabled() && !isMobile}
+          aria-label={title}
+        />
       </div>
 
       <Helmet>

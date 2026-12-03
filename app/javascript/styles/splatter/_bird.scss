@@ -1,0 +1,62 @@
+@use 'sass:map';
+@use 'theme';
+
+@include theme.palettes;
+
+html:root {
+  --color-bg: var(--base-color-bg);
+  --color-accent: var(--base-color-bg-accent);
+  --color-accent-dark: var(--base-color-fg-accent);
+  --color-text-on-brand-base: var(--base-color-fg-on-accent);
+}
+
+@media screen and (width >= theme.$background-breakpoint) {
+  html:root {
+    --splatter-wallpaper: #{map.get(theme.$backgrounds, splatoon, image)};
+    --color-bg-desktop: rgb(from var(--base-color-bg-desktop) r g b / 55%);
+
+    background:
+      linear-gradient(rgb(0 0 0 / 85%) 0 0),
+      var(--splatter-wallpaper) top center / cover no-repeat fixed,
+      var(--base-color-bg-desktop);
+
+    @each $key, $background in theme.$backgrounds {
+      &[data-theme-color='#{$key}'] {
+        --splatter-wallpaper: #{map.get($background, image)};
+      }
+    }
+
+    body.layout-single-column,
+    body.layout-multiple-columns {
+      background: transparent;
+    }
+
+    // Paint the translucent surface once, under the feed. Menus and the
+    // composer still use the opaque primary surface.
+    ._comp_columns_area__main,
+    .layout-multiple-columns ._comp_column__root {
+      background-color: rgb(from var(--color-bg) r g b / 85%);
+    }
+
+    ._comp_status__variantFeed:not(._comp_status__isQuote) {
+      background-color: transparent;
+
+      &:hover {
+        background-color: var(--color-focusable-toot);
+      }
+    }
+
+    ._comp_columns_area_styles_multi_column__navigationWrapper {
+      background: var(--color-bg-desktop);
+    }
+
+    ._feat_navigation_panel__root[data-mode='static'] {
+      --navigation-background-color: transparent;
+
+      ._feat_navigation_panel_header__root[data-stuck='true'] {
+        background-color: var(--color-bg-desktop);
+        backdrop-filter: blur(12px);
+      }
+    }
+  }
+}

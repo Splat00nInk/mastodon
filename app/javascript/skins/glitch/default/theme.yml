@@ -1,7 +1,8 @@
 default:
   colors:
-    - indigo
-    - lime
-    - pink
-    - orange
-    - cyan
+    - bird_blue
+    - bird_yellow
+    - bird_pink
+    - bird_purple
+    - bird_orange
+    - bird_green

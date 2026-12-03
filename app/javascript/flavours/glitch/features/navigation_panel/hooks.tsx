@@ -1,18 +1,27 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 import { FormattedMessage } from 'react-intl';
+
+import { useRouteMatch } from 'react-router';
 
 import type { Map as ImmutableMap } from 'immutable';
 
 import { fetchFollowRequests } from '@/flavours/glitch/actions/accounts';
 import { fetchLists } from '@/flavours/glitch/actions/lists';
 import { fetchFollowedHashtags } from '@/flavours/glitch/actions/tags_typed';
+import { selectComposeType } from '@/flavours/glitch/features/compose/components/selectors';
+import { useComposerPlacement } from '@/flavours/glitch/features/compose/useComposerPlacement';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import {
   localLiveFeedAccess,
   remoteLiveFeedAccess,
 } from '@/flavours/glitch/initial_state';
 import { canViewFeed } from '@/flavours/glitch/permissions';
+import {
+  openNewComposer,
+  requestComposerFocus,
+} from '@/flavours/glitch/reducers/slices/composer';
+import { closeMobileMenu } from '@/flavours/glitch/reducers/slices/navigation';
 import { getOrderedLists } from '@/flavours/glitch/selectors/lists';
 import { selectUnreadNotificationGroupsCount } from '@/flavours/glitch/selectors/notifications';
 import { useAppDispatch, useAppSelector } from '@/flavours/glitch/store';
@@ -126,4 +135,31 @@ export function usePublicFeedsLink() {
       />
     ),
   };
+}
+
+export function useNavigationComposer() {
+  const dispatch = useAppDispatch();
+  const isHome = !!useRouteMatch({
+    path: ['/home', '/timelines/home'],
+    exact: true,
+  });
+  const composeType = useAppSelector(selectComposeType);
+  const isEditing = useAppSelector((state) => !!state.compose.get('id'));
+  const composerPlacement = useComposerPlacement();
+
+  const openComposer = useCallback(() => {
+    dispatch(closeMobileMenu());
+    if (
+      (composerPlacement === 'sidebar' ||
+        (composerPlacement === 'top' && isHome)) &&
+      composeType === 'post' &&
+      !isEditing
+    ) {
+      dispatch(requestComposerFocus());
+    } else {
+      dispatch(openNewComposer({ type: 'post' }));
+    }
+  }, [dispatch, composerPlacement, isHome, composeType, isEditing]);
+
+  return { openComposer, composerPlacement };
 }

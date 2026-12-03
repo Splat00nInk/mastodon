@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 import { FormattedMessage } from 'react-intl';
+
+import { useRouteMatch } from 'react-router';
 
 import type { Map as ImmutableMap } from 'immutable';
 
@@ -8,12 +10,19 @@ import FediIcon from '@/images/icons/icon_fediverse.svg?react';
 import { fetchFollowRequests } from '@/mastodon/actions/accounts';
 import { fetchLists } from '@/mastodon/actions/lists';
 import { fetchFollowedHashtags } from '@/mastodon/actions/tags_typed';
+import { selectComposeType } from '@/mastodon/features/compose/components/selectors';
+import { useComposerPlacement } from '@/mastodon/features/compose/useComposerPlacement';
 import { useIdentity } from '@/mastodon/identity_context';
 import {
   localLiveFeedAccess,
   remoteLiveFeedAccess,
 } from '@/mastodon/initial_state';
 import { canViewFeed } from '@/mastodon/permissions';
+import {
+  openNewComposer,
+  requestComposerFocus,
+} from '@/mastodon/reducers/slices/composer';
+import { closeMobileMenu } from '@/mastodon/reducers/slices/navigation';
 import { getOrderedLists } from '@/mastodon/selectors/lists';
 import { selectUnreadNotificationGroupsCount } from '@/mastodon/selectors/notifications';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
@@ -126,4 +135,31 @@ export function usePublicFeedsLink() {
       />
     ),
   };
+}
+
+export function useNavigationComposer() {
+  const dispatch = useAppDispatch();
+  const isHome = !!useRouteMatch({
+    path: ['/home', '/timelines/home'],
+    exact: true,
+  });
+  const composeType = useAppSelector(selectComposeType);
+  const isEditing = useAppSelector((state) => !!state.compose.get('id'));
+  const composerPlacement = useComposerPlacement();
+
+  const openComposer = useCallback(() => {
+    dispatch(closeMobileMenu());
+    if (
+      (composerPlacement === 'sidebar' ||
+        (composerPlacement === 'top' && isHome)) &&
+      composeType === 'post' &&
+      !isEditing
+    ) {
+      dispatch(requestComposerFocus());
+    } else {
+      dispatch(openNewComposer({ type: 'post' }));
+    }
+  }, [dispatch, composerPlacement, isHome, composeType, isEditing]);
+
+  return { openComposer, composerPlacement };
 }

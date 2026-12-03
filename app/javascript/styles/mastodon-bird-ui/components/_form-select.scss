@@ -1,0 +1,11 @@
+// Native <select> popups need an opaque background to keep options readable
+// (#188, mastodon/mastodon#41491). Core uses --color-bg-highlight-solid; keep
+// Bird UI's primary surface and text so both the field and its options match
+// the theme. Settings pages live under .admin-wrapper, so this also applies
+// outside the web app columns.
+
+.simple_form select,
+.simple_form select option {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}

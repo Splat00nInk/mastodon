@@ -54,6 +54,7 @@ interface InitialStateMeta {
   terms_of_service_enabled: boolean;
   show_stats_in_feed: boolean;
   emoji_style?: string;
+  composer_position?: 'sidebar' | 'top' | 'popup';
   wrapstodon?: InitialStateWrapstodon | null;
 }
 

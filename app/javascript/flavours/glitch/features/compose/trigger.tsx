@@ -12,7 +12,7 @@ import {
 import { FormattedMessage } from 'react-intl';
 
 import classNames from 'classnames';
-import { useRouteMatch } from 'react-router';
+import { useHistory, useRouteMatch } from 'react-router';
 
 import { PenNibIcon, ReadCvLogoIcon } from '@phosphor-icons/react';
 import { isIPad } from '@react-aria/utils';
@@ -37,6 +37,7 @@ import { BREAKPOINTS, useBreakpoint } from '../ui/hooks/useBreakpoint';
 import { ComposeFormHeader } from './components/header';
 import { ComposeForm } from './form';
 import classes from './trigger.module.scss';
+import { useComposerPlacement } from './useComposerPlacement';
 
 const NARROW_HEIGHT = 500;
 
@@ -63,8 +64,33 @@ export const ComposeButton: React.FC<{
   inline?: boolean;
 }> = ({ inline = false }) => {
   const displayState = useAppSelector((state) => state.composer.displayState);
+  const pendingFocus = useAppSelector((state) => state.composer.pendingFocus);
   const isMobile = useBreakpoint('openable');
   const isComposerChanged = useAppSelector(selectComposerIsChanged);
+
+  const placement = useComposerPlacement();
+  const history = useHistory();
+  const isHome = !!useRouteMatch({
+    path: ['/home', '/timelines/home'],
+    exact: true,
+  });
+  const useEmbeddedForm = placement === 'top';
+  const { signedIn } = useIdentity();
+
+  useEffect(() => {
+    // An open draft may survive browsing; navigate only for a new focus request.
+    if (
+      signedIn &&
+      useEmbeddedForm &&
+      displayState === 'showing' &&
+      pendingFocus &&
+      !isHome
+    ) {
+      // Reuse the existing compose page away from Home rather than mounting
+      // a second form or creating another compose route.
+      history.push('/publish');
+    }
+  }, [signedIn, useEmbeddedForm, displayState, pendingFocus, isHome, history]);
 
   const hasMobileFloatingActionButton = useHasMobileFloatingActionButton({
     isMobile,
@@ -82,8 +108,9 @@ export const ComposeButton: React.FC<{
     dispatch(minimizeComposerToggle());
   }, [dispatch]);
 
+  const isShowing = placement === 'popup' && displayState === 'showing';
+
   // Sync minimized React state to Redux, as it's required for ViewTransitions.
-  const isShowing = displayState === 'showing';
   const [isMinimized, setMinimized] = useState(displayState === 'minimized');
   if (displayState === 'hidden' && isMinimized) {
     setMinimized(false);
@@ -145,7 +172,12 @@ export const ComposeButton: React.FC<{
       [dispatch, isMinimized],
     );
 
-  useConfirmBeforePageClose(isComposerChanged && displayState !== 'hidden');
+  useConfirmBeforePageClose(
+    isComposerChanged &&
+      (placement === 'sidebar' ||
+        placement === 'top' ||
+        (placement === 'popup' && displayState !== 'hidden')),
+  );
   useBodyScrollLock(isShowing);
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -183,8 +215,7 @@ export const ComposeButton: React.FC<{
     dispatch(closeOrMinimizeComposer());
   }, [dispatch]);
 
-  const { signedIn } = useIdentity();
-  if (!signedIn) {
+  if (!signedIn || placement !== 'popup') {
     return null;
   }
 

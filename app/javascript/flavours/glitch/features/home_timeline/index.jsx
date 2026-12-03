@@ -23,6 +23,9 @@ import { ColumnHeader } from '@/flavours/glitch/components/column_header';
 import { HomeColumnSettings } from './components/column_settings_redesign';
 import { MultiColumnMenuItems } from '@/flavours/glitch/components/column_header/multicolumn_settings';
 
+import { isBirdUiEnabled } from '@/flavours/glitch/utils/bird_ui';
+import { BirdUiComposer } from '@/flavours/glitch/features/compose/components/bird_ui_composer';
+
 const messages = defineMessages({
   title: { id: 'column.home', defaultMessage: 'Home' },
   show_announcements: { id: 'home.show_announcements', defaultMessage: 'Show announcements' },
@@ -134,6 +137,8 @@ class HomeTimeline extends PureComponent {
             </HomeColumnSettings>
           }
         />
+
+        {signedIn && !multiColumn && isBirdUiEnabled() && <BirdUiComposer />}
 
         {signedIn ? (
           <StatusListContainer

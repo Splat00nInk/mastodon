@@ -42,6 +42,10 @@
   white-space: nowrap;
 }
 
+.separator {
+  flex-shrink: 0;
+}
+
 // Overrides .header a
 a.nameLink {
   @include mixins.type-body-strong;

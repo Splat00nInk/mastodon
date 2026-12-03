@@ -1,0 +1,7 @@
+@use '@/flavours/glitch/styles/application';
+@use '@/styles/mastodon-bird-ui';
+@use '@/styles/fonts/splat2k';
+@use '@/styles/splatter/bird';
+@use '@/styles/splatter/theme';
+
+@include theme.custom-font;

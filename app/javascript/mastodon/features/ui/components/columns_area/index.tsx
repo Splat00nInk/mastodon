@@ -8,10 +8,12 @@ import { MobileNavigation } from '@/mastodon/features/navigation_panel/mobile_na
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
 import { useStorageState } from '@/mastodon/hooks/useStorage';
 import { useIdentity } from '@/mastodon/identity_context';
+import { isBirdUiEnabled } from '@/mastodon/utils/bird_ui';
 import { Footer } from 'mastodon/features/custom_homepage/components/footer';
 
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 
+import { BirdUiSidebar } from './bird_ui_sidebar';
 import { MultiColumnContent } from './multi_column_content';
 import classes from './styles.module.scss';
 import multiColClasses from './styles_multi_column.module.scss';
@@ -23,12 +25,14 @@ export const ColumnsArea: React.FC<{
   ref?: React.Ref<HTMLDivElement>;
 }> = ({ children, minimalShell, singleColumn, ref }) => {
   const isMobile = useBreakpoint('openable');
+  const isNarrow = useBreakpoint('sidebar');
+  const birdUi = isBirdUiEnabled();
 
   const { accountId } = useIdentity();
   const shouldFocusToggleButtonRef = useRef(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useStorageState<boolean>(
     `navigation-sidebar-collapsed${singleColumn ? '' : '-multi-column'}`,
-    singleColumn ? false : true,
+    !singleColumn && !birdUi,
     { prefix: accountId },
   );
   const toggleIsCollapsed = useCallback(() => {
@@ -68,6 +72,8 @@ export const ColumnsArea: React.FC<{
         {isMobile ? <MobileNavigation /> : <ComposeButton />}
 
         <main className={classes.main}>{children}</main>
+
+        {birdUi && !isNarrow && <BirdUiSidebar />}
       </div>
     );
   }

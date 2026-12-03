@@ -1,0 +1,23 @@
+// Profile basics
+.layout-single-column,
+.layout-multiple-columns {
+  .getting-started__trends h4,
+  ._comp_account_header__barWrapper {
+    border-color: var(--color-border);
+  }
+
+  ._comp_account_header__bioButtonsWrapper ._comp_account_header__fieldList {
+    background-color: transparent;
+    border: 0;
+    color: var(--color-dim);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-default);
+    padding: 0;
+  }
+
+  // Hide unnecessary header icon for minimalism
+  .account__domain-pill__popout__header__icon {
+    display: none;
+  }
+}

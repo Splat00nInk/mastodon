@@ -1,0 +1,80 @@
+// Compose form, buttons, footer
+.layout-single-column,
+.layout-multiple-columns {
+  // Default buttons
+  .button {
+    border-bottom-left-radius: 9999px;
+    border-bottom-right-radius: 9999px;
+    border-top-left-radius: 9999px;
+    border-top-right-radius: 9999px;
+  }
+
+  // Compose hover and focus fix
+  .report-dialog-modal__actions .button:hover,
+  .server-banner .button,
+  .sign-in-banner .button,
+  .compose-form__publish-button-wrapper button {
+    background-color: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+    color: var(--color-button-text);
+    transition: all 200ms;
+  }
+
+  .server-banner .button:hover,
+  .server-banner .button:focus,
+  .sign-in-banner .button:hover,
+  .sign-in-banner .button:hover:focus,
+  .compose-form__publish-button-wrapper button:hover,
+  .compose-form__publish-button-wrapper button:focus {
+    background-color: var(--color-brand-mastodon-links);
+    border-color: var(--color-brand-mastodon-links);
+    color: var(--color-button-text);
+  }
+
+  // Tertiary button
+  .button.button-tertiary {
+    background-color: transparent !important;
+    border: 1px solid var(--color-accent-dark) !important;
+    color: var(--color-ghost-button-text);
+    padding: 6px 17px;
+  }
+
+  .button.button-tertiary:active,
+  .button.button-tertiary:focus,
+  .button.button-tertiary:hover {
+    border: 1px solid var(--color-accent-dark);
+  }
+
+  // Secondary button
+  .button.button-secondary {
+    background-color: transparent;
+    border: 1px solid var(--color-dim);
+    color: var(--color-dim);
+  }
+
+  .button.button-secondary:hover {
+    background-color: var(--color-light-text);
+    border-color: var(--color-light-text);
+    color: var(--color-bg);
+  }
+
+  .button.button-tertiary:focus,
+  .button.button-tertiary:hover {
+    background-color: var(--color-brand-mastodon-links) !important;
+    border-color: var(--color-brand-mastodon-links) !important;
+    color: var(--color-bg) !important;
+
+    // This is actually wrong in Mastodon default UI as well, hover should not have padding but yet it has
+    padding: 6px 17px;
+  }
+
+  // Smaller icon for back button
+  .column-back-button i,
+  .column-header__back-button i {
+    font-size: 12px;
+  }
+
+  .icon-button__counter {
+    font-size: var(--font-size-smaller);
+  }
+}

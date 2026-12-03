@@ -32,6 +32,7 @@ interface ComposeFormProps {
   className?: string;
   noMinimize?: boolean;
   redirectOnSuccess?: boolean;
+  inline?: boolean;
 }
 
 export const ComposeForm: React.FC<
@@ -42,12 +43,14 @@ export const ComposeForm: React.FC<
   className,
   noMinimize,
   redirectOnSuccess,
+  inline = false,
   ...props
 }) => {
   const visibility = useAppSelector(selectComposePrivacy);
 
   const { onEmojiPick, onSubmit } = useComposeHandlers({
     redirectOnSuccess,
+    inline,
   });
 
   const titleId = useId();
@@ -56,9 +59,10 @@ export const ComposeForm: React.FC<
   return (
     <form
       {...props}
-      role='dialog'
+      role={inline ? undefined : 'dialog'}
+      data-inline={inline || undefined}
       onSubmit={onSubmit}
-      aria-labelledby={titleId}
+      aria-labelledby={headless ? undefined : titleId}
       className={classNames(
         className,
         classes.root,
@@ -102,8 +106,10 @@ const allowedAroundShortCode =
 
 function useComposeHandlers({
   redirectOnSuccess,
+  inline,
 }: {
   redirectOnSuccess?: boolean;
+  inline: boolean;
 }) {
   const text = useAppSelector((state) => state.compose.get('text') as string);
 
@@ -113,7 +119,7 @@ function useComposeHandlers({
   useEffect(() => {
     function escapeComposer(event: KeyboardEvent) {
       const key = normalizeKey(event.key);
-      if (key !== 'escape' || isModalOpen) {
+      if (inline || key !== 'escape' || isModalOpen) {
         return;
       }
 
@@ -126,7 +132,7 @@ function useComposeHandlers({
     return () => {
       document.removeEventListener('keydown', escapeComposer);
     };
-  }, [dispatch, isModalOpen]);
+  }, [dispatch, inline, isModalOpen]);
 
   const onEmojiPick: OnEmojiPick = useCallback(
     (emoji) => {

@@ -33,6 +33,16 @@
   --sidebar-width: 0;
 }
 
+.birdUiSidebar {
+  display: none;
+}
+
+// Pin the footer to the bottom of the sidebar, like the stock discovery panel.
+.birdUiSidebarFooter {
+  margin-top: auto;
+  padding-bottom: var(--space-4);
+}
+
 .navigationWrapper {
   position: sticky;
   top: 0;

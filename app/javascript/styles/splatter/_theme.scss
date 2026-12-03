@@ -47,10 +47,9 @@ $backgrounds: (
 // Applies the Splat2K font to the whole UI. The skin must also
 // `@use '@/styles/fonts/splat2k'` so that the @font-face is emitted.
 @mixin custom-font {
-  // `html.system-font` is included so the skin's font wins over the
+  // Match the Bird UI font selector even when the user enables the
   // "use system font" preference, matching the pre-redesign behaviour.
-  html,
-  html.system-font {
+  html:root {
     --font-body: 'Splat2K', Inter, sans-serif;
     --font-heading: 'Splat2K', 'Cal Sans UI', Inter, sans-serif;
     --ls-normal: 0.5px;
@@ -75,7 +74,7 @@ $backgrounds: (
   }
 }
 
-@mixin backgrounds($brightness: 0.15, $desktop-alpha: 55%, $column-alpha: 85%) {
+@mixin palettes {
   $default: map.get($backgrounds, splatoon);
 
   // Fixed accent colour per background. `html:root` outranks the upstream
@@ -89,6 +88,12 @@ $backgrounds: (
       @include accent(map.get($background, accent));
     }
   }
+}
+
+@mixin backgrounds($brightness: 0.15, $desktop-alpha: 55%, $column-alpha: 85%) {
+  $default: map.get($backgrounds, splatoon);
+
+  @include palettes;
 
   @media screen and (width >= $background-breakpoint) {
     html {

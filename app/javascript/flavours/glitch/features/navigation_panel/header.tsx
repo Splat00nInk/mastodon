@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
@@ -15,9 +15,6 @@ import { Button, IconButton } from '@/flavours/glitch/components/button';
 import { IconLogo } from '@/flavours/glitch/components/logo';
 import { useIdentity } from '@/flavours/glitch/identity_context';
 import { customAppIcon, domain, title } from '@/flavours/glitch/initial_state';
-import { openNewComposer } from '@/flavours/glitch/reducers/slices/composer';
-import { closeMobileMenu } from '@/flavours/glitch/reducers/slices/navigation';
-import { useAppDispatch } from '@/flavours/glitch/store';
 
 import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
@@ -30,6 +27,8 @@ export const NavigationHeader: React.FC<{
   isStuck: boolean;
   mode: 'slide-out' | 'static';
   onToggleCollapsed?: () => void;
+  birdUi: boolean;
+  onCompose: () => void;
   shouldFocusToggleButtonRef?: React.RefObject<boolean>;
 }> = ({
   siteName,
@@ -37,15 +36,11 @@ export const NavigationHeader: React.FC<{
   isStuck,
   mode,
   onToggleCollapsed,
+  birdUi,
+  onCompose,
   shouldFocusToggleButtonRef,
 }) => {
   const { signedIn } = useIdentity();
-  const dispatch = useAppDispatch();
-
-  const openComposer = useCallback(() => {
-    dispatch(closeMobileMenu());
-    dispatch(openNewComposer({ type: 'post' }));
-  }, [dispatch]);
 
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -76,13 +71,13 @@ export const NavigationHeader: React.FC<{
         )}
       </div>
 
-      {signedIn && mode === 'static' && (
+      {signedIn && mode === 'static' && !birdUi && (
         <>
           <MiniNav />
 
           <Button
             leadingIcon={PenNibIcon}
-            onClick={openComposer}
+            onClick={onCompose}
             variant='solid'
             color='accent'
             size='md'

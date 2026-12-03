@@ -6,8 +6,10 @@ import { Helmet } from '@unhead/react/helmet';
 
 import { Column } from '@/flavours/glitch/components/column';
 import { ColumnHeader } from '@/flavours/glitch/components/column_header';
+import { useBreakpoint } from '@/flavours/glitch/features/ui/hooks/useBreakpoint';
 import { useConfirmBeforePageClose } from '@/flavours/glitch/hooks/useConfirmBeforePageClose';
 import { selectComposerIsChanged } from '@/flavours/glitch/reducers/slices/composer';
+import { isBirdUiEnabled } from '@/flavours/glitch/utils/bird_ui';
 import { mountCompose, unmountCompose } from 'flavours/glitch/actions/compose';
 import { useAppDispatch, useAppSelector } from 'flavours/glitch/store';
 
@@ -16,6 +18,7 @@ import { ComposeForm } from './form';
 const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
+  const isMobile = useBreakpoint('openable');
   const isComposerChanged = useAppSelector(selectComposerIsChanged);
 
   useConfirmBeforePageClose(isComposerChanged);
@@ -38,7 +41,12 @@ const Compose: React.FC<{ multiColumn: boolean }> = ({ multiColumn }) => {
       <ColumnHeader withBackButton title={title} />
 
       <div className='scrollable scrollable--flex'>
-        <ComposeForm autoFocus headless />
+        <ComposeForm
+          autoFocus
+          headless
+          inline={isBirdUiEnabled() && !isMobile}
+          aria-label={title}
+        />
       </div>
 
       <Helmet>
