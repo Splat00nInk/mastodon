@@ -1,17 +1,17 @@
 import { FormattedMessage } from 'react-intl';
 
-import MoodIcon from '@/material-icons/400-24px/mood.svg?react';
+import { StatusReactActiveIcon } from '@/flavours/glitch/components/status/icons';
 import type { NotificationGroupReaction } from 'flavours/glitch/models/notification_group';
 
 import type { LabelRenderer } from './notification_group_with_status';
 import { NotificationGroupWithStatus } from './notification_group_with_status';
 
-const labelRenderer: LabelRenderer = (displayedName, total) => {
+export const reactionLabel: LabelRenderer = (displayedName, total) => {
   if (total === 1)
     return (
       <FormattedMessage
         id='notification.reaction'
-        defaultMessage='{name} reacted to your status'
+        defaultMessage='{name} reacted to your post'
         values={{ name: displayedName }}
       />
     );
@@ -35,13 +35,13 @@ export const NotificationReaction: React.FC<{
   return (
     <NotificationGroupWithStatus
       type='reaction'
-      icon={MoodIcon}
+      icon={StatusReactActiveIcon}
       iconId='react'
       accountIds={notification.sampleAccountIds}
       statusId={notification.statusId}
       timestamp={notification.latest_page_notification_at}
       count={notification.notifications_count}
-      labelRenderer={labelRenderer}
+      labelRenderer={reactionLabel}
       unread={unread}
     />
   );

@@ -19,6 +19,10 @@ import { Hotkeys } from 'flavours/glitch/components/hotkeys';
 import { Status } from 'flavours/glitch/components/status';
 import { WithRouterPropTypes } from 'flavours/glitch/utils/react_router';
 
+import { StatusReactActiveIcon } from '@/flavours/glitch/components/status/icons';
+import { NotificationGroupWithStatus } from '@/flavours/glitch/features/notifications_v2/components/notification_group_with_status';
+import { reactionLabel } from '@/flavours/glitch/features/notifications_v2/components/notification_reaction';
+
 import FollowRequestContainer from '../containers/follow_request_container';
 
 import { ModerationWarning } from './moderation_warning';
@@ -188,24 +192,15 @@ class Notification extends ImmutablePureComponent {
 
   renderReaction (notification) {
     return (
-      <StatusQuoteManager
-        containerId={notification.get('id')}
-        hidden={!!this.props.hidden}
-        id={notification.get('status')}
-        account={notification.get('account')}
-        prepend='reaction'
-        muted
-        withDismiss
-        notification={notification}
-        onMoveDown={this.handleMoveDown}
-        onMoveUp={this.handleMoveUp}
-        onMention={this.props.onMention}
-        contextType='notifications'
-        getScrollPosition={this.props.getScrollPosition}
-        updateScrollBottom={this.props.updateScrollBottom}
-        cachedMediaWidth={this.props.cachedMediaWidth}
-        cacheMediaWidth={this.props.cacheMediaWidth}
-        onUnmount={this.props.onUnmount}
+      <NotificationGroupWithStatus
+        type='reaction'
+        icon={StatusReactActiveIcon}
+        iconId='react'
+        accountIds={[notification.get('account')]}
+        statusId={notification.get('status')}
+        timestamp={notification.get('created_at')}
+        count={1}
+        labelRenderer={reactionLabel}
         unread={this.props.unread}
       />
     );
@@ -433,10 +428,12 @@ class Notification extends ImmutablePureComponent {
     }
 
     const targetAccount = report.get('target_account');
-    const targetLink = <LinkedDisplayName
-      className='notification__display-name'
-      displayProps={{account:targetAccount, variant: 'simple'}}
-    />;
+    const targetLink = (
+      <LinkedDisplayName
+        className='notification__display-name'
+        displayProps={{account:targetAccount, variant: 'simple'}}
+      />
+    );
 
     return (
       <Hotkeys handlers={this.getHandlers()}>

@@ -1,4 +1,4 @@
-import { Map as ImmutableMap, fromJS } from 'immutable';
+import { List, Map as ImmutableMap, fromJS } from 'immutable';
 
 import { timelineDelete } from 'flavours/glitch/actions/timelines_typed';
 
@@ -50,11 +50,11 @@ const deleteStatus = (state, id, references) => {
   return state.delete(id);
 };
 
-const updateReaction = (state, id, name, updater) => state.update(
+const updateReaction = (state, id, name, updater) => state.has(id) ? state.update(
   id,
   status => status.update(
     'reactions',
-    reactions => {
+    (reactions = List()) => {
       const index = reactions.findIndex(reaction => reaction.get('name') === name);
       if (index > -1) {
         return reactions.update(index, reaction => updater(reaction));
@@ -63,7 +63,7 @@ const updateReaction = (state, id, name, updater) => state.update(
       }
     },
   ),
-);
+) : state;
 
 const updateReactionCount = (state, reaction) => updateReaction(state, reaction.status_id, reaction.name, x => x.set('count', reaction.count));
 

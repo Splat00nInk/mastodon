@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.18
+# syntax=docker/dockerfile:1.28
 
 # Please see https://docs.docker.com/engine/reference/builder for information about
 # the extended buildx capabilities used in this file.
@@ -91,8 +91,8 @@ RUN \
   # Mount local Corepack and Yarn caches from Docker buildx caches
   --mount=type=cache,id=corepack-cache-${TARGETPLATFORM},target=/usr/local/share/.cache/corepack,sharing=locked \
   --mount=type=cache,id=yarn-cache-${TARGETPLATFORM},target=/usr/local/share/.cache/yarn,sharing=locked \
-  # Configure Corepack
-  rm /usr/local/bin/yarn*; \
+  # Remove pre-installed Yarn binaries (only present on Node <26)
+  rm -f /usr/local/bin/yarn*; \
   export COREPACK_ENABLE_DOWNLOAD_PROMPT=0; \
   # Install Corepack
   npm i -g corepack;
