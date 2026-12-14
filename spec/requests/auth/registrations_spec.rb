@@ -123,6 +123,91 @@ RSpec.describe 'Auth Registrations' do
 
     it_behaves_like 'registration mode based responses'
 
+    context 'with a registration reason' do
+      subject(:register) { post user_registration_path, params: { user: attributes }, env: { 'REMOTE_ADDR' => remote_ip } }
+
+      let(:remote_ip) { '198.51.100.42' }
+      let(:reason) { 'Please review my registration' }
+      let(:attributes) do
+        {
+          account_attributes: { username: 'alice' },
+          email: 'alice@example.com',
+          password: '12345678',
+          password_confirmation: '12345678',
+          agreement: 'true',
+          invite_request_attributes: { text: reason },
+        }
+      end
+
+      before { Setting.registrations_mode = 'open' }
+
+      shared_examples 'a registration pending review with its reason' do
+        it 'saves the reason for review' do
+          register
+
+          user = User.find_by!(email: 'alice@example.com')
+          expect(user).to_not be_approved
+          expect(user.invite_request.text).to eq(reason)
+        end
+      end
+
+      it 'rejects an unsolicited reason without creating an account' do
+        expect { register }
+          .to not_change(User, :count)
+          .and not_change(Account, :count)
+          .and not_change(Doorkeeper::AccessToken, :count)
+        expect(response).to have_http_status(422)
+      end
+
+      context 'when open registrations retain the invite text requirement' do
+        before { Setting.require_invite_text = true }
+
+        shared_examples 'a registration without an invite request' do
+          it 'registers the user without a reason' do
+            register
+
+            expect(User.find_by!(email: 'alice@example.com').invite_request).to be_nil
+          end
+        end
+
+        context 'when the reason is omitted' do
+          before { attributes.delete(:invite_request_attributes) }
+
+          it_behaves_like 'a registration without an invite request'
+        end
+
+        context 'when the reason contains only whitespace' do
+          let(:reason) { " \t\n" }
+
+          it_behaves_like 'a registration without an invite request'
+        end
+      end
+
+      context 'when registrations require approval' do
+        before { Setting.registrations_mode = 'approved' }
+
+        it_behaves_like 'a registration pending review with its reason'
+      end
+
+      context 'when the username requires approval' do
+        before { Fabricate(:username_block, username: 'alice', exact: true, allow_with_approval: true) }
+
+        it_behaves_like 'a registration pending review with its reason'
+      end
+
+      context 'when the IP address requires approval' do
+        before { Fabricate(:ip_block, ip: remote_ip, severity: :sign_up_requires_approval) }
+
+        it_behaves_like 'a registration pending review with its reason'
+      end
+
+      context 'when the email domain requires approval' do
+        before { Fabricate(:email_domain_block, domain: 'example.com', allow_with_approval: true) }
+
+        it_behaves_like 'a registration pending review with its reason'
+      end
+    end
+
     context 'when user has not agreed to terms of service' do
       subject do
         post user_registration_path,

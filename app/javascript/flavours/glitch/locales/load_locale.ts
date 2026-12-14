@@ -2,8 +2,8 @@ import { Semaphore } from 'async-mutex';
 
 import { loadLocaleMessages } from '@/locales/load_messages';
 
-import type { LocaleData } from './global_locale';
 import { isLocaleLoaded, setLocale } from './global_locale';
+import type { LocaleData } from './global_locale';
 
 const localeLoadingSemaphore = new Semaphore(1);
 
