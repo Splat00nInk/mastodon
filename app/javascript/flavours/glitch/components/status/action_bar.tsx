@@ -211,8 +211,6 @@ export const StatusReblogButton: React.FC<{
     [dispatch, quoteApproval, statusId],
   );
 
-  const buttonClassName = classNames(className, boostSpin && classes.boostSpin);
-
   if (quickBoosting) {
     return (
       <ToggleButton
@@ -227,7 +225,7 @@ export const StatusReblogButton: React.FC<{
         leadingIcon={boost.icon}
         disabled={boost.disabled}
         onClick={boost.action}
-        className={buttonClassName}
+        className={classNames(className, boostSpin && classes.boostSpin)}
         onAnimationEnd={handleBoostAnimationEnd}
       >
         {children}
@@ -255,7 +253,7 @@ export const StatusReblogButton: React.FC<{
         }}
         onClick={handleShiftClick}
         leadingIcon={boost.icon}
-        className={buttonClassName}
+        className={classNames(className, boostSpin && classes.boostSpin)}
         onAnimationEnd={handleBoostAnimationEnd}
       >
         {children}

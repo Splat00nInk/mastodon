@@ -1,9 +1,7 @@
 .mediaRoot {
   --media-radius: var(--radius-2);
 
-  position: relative;
   border-radius: var(--media-radius);
-  overflow: hidden;
 }
 
 .mediaSingle {
@@ -28,11 +26,11 @@
     border-radius: 0;
   }
 
-  &[data-number='2'] {
+  [data-number='2'] > & {
     grid-template-rows: 1fr;
   }
 
-  &[data-number='3'] [data-index='0'] {
+  [data-number='3'] > & [data-index='0'] {
     grid-row: span 2;
   }
 
@@ -40,8 +38,8 @@
     border-start-start-radius: var(--media-radius);
   }
 
-  &[data-number='2'],
-  &[data-number='3'] {
+  [data-number='2'] > &,
+  [data-number='3'] > & {
     [data-index='0'] > :is(a, img) {
       border-end-start-radius: var(--media-radius);
     }
@@ -51,16 +49,16 @@
     border-start-end-radius: var(--media-radius);
   }
 
-  &[data-number='2'] [data-index='1'] > :is(a, img) {
+  [data-number='2'] > & [data-index='1'] > :is(a, img) {
     border-end-end-radius: var(--media-radius);
   }
 
-  &[data-number='3'] [data-index='2'] > :is(a, img),
+  [data-number='3'] > & [data-index='2'] > :is(a, img),
   [data-index='3'] > :is(a, img) {
     border-end-end-radius: var(--media-radius);
   }
 
-  &[data-number='4'] [data-index='2'] > :is(a, img) {
+  [data-number='4'] > & [data-index='2'] > :is(a, img) {
     border-end-start-radius: var(--media-radius);
   }
 }

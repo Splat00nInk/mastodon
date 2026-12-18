@@ -77,14 +77,16 @@ $backgrounds: (
 @mixin palettes {
   $default: map.get($backgrounds, splatoon);
 
-  // Fixed accent colour per background. `html:root` outranks the upstream
-  // `[data-color-scheme='dark'][data-theme-color='…']` selectors.
-  html:root {
+  // The media modal sets its own dark colour scheme and resets the palette.
+  html:root,
+  html:root .media-modal[data-color-scheme='dark'] {
     @include accent(map.get($default, accent));
   }
 
   @each $key, $background in $backgrounds {
-    html:root[data-theme-color='#{$key}'] {
+    html:root[data-theme-color='#{$key}'],
+    html:root[data-theme-color='#{$key}']
+      .media-modal[data-color-scheme='dark'] {
       @include accent(map.get($background, accent));
     }
   }

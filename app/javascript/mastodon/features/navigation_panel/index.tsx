@@ -6,7 +6,7 @@ import {
   ChatCircleDotsIcon,
   MagnifyingGlassIcon,
   PenNibIcon,
-  RssSimpleIcon,
+  StackIcon,
   BookmarkSimpleIcon,
   PlusIcon,
   InfoIcon,
@@ -244,7 +244,7 @@ const ExpandedNavigationPanel: React.FC<NavigationPanelProps> = ({
                 <NavigationLink
                   key={feed.id}
                   to={`/lists/${feed.id}`}
-                  icon={RssSimpleIcon}
+                  icon={StackIcon}
                 >
                   {feed.title}
                 </NavigationLink>

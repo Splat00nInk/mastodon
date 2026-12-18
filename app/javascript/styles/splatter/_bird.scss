@@ -3,10 +3,12 @@
 
 @include theme.palettes;
 
-html:root {
+html:root,
+html:root .media-modal[data-color-scheme='dark'] {
   --color-bg: var(--base-color-bg);
   --color-accent: var(--base-color-bg-accent);
   --color-accent-dark: var(--base-color-fg-accent);
+  --color-text-brand: var(--color-accent);
   --color-text-on-brand-base: var(--base-color-fg-on-accent);
 }
 

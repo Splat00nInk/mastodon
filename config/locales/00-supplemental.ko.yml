@@ -87,7 +87,21 @@ ko:
         disable: 비활성화
         enable: 활성화
       providers:
+        add_new: 제공자 추가
+        added: 새 FASP를 추가했습니다. 이제 활성화할 수 있습니다.
+        adding_failed: 서버가 응답하지 않거나 FASP를 지원하지 않습니다. 호스트 이름을 확인하세요.
+        already_exists: 이미 추가한 FASP입니다.
+        back_to_list: FASP 목록으로 돌아가기
         capabilities: 지원 기능
+        enable: 활성화
+        enable_provider: FASP 활성화
+        enabled: FASP를 활성화했습니다.
+        enabling_failed: FASP를 활성화하지 못했습니다. 일시적으로 서비스를 이용할 수 없는 상태일 수 있습니다.
+        manual_registration_required: 이 FASP를 활성화하려면 먼저 수동으로 등록해야 합니다.
+        manual_registration_successful: FASP에 수동으로 등록했습니다. 이제 활성화할 수 있습니다.
+        register: 등록
+        unused_providers: 사용하지 않는 FASP
+        used_providers: 활성화된 FASP
     instances:
       advisories:
         title: 구독 중인 중재 목록의 권고
@@ -114,6 +128,11 @@ ko:
       delete: 삭제
       destroyed_msg: 중재 목록 구독을 삭제했습니다.
       empty: 아직 구독 중인 중재 목록이 없습니다.
+      errors:
+        incompatible_format: 마스토돈에서 입력한 URL의 문서 형식을 인식할 수 없습니다.
+        incompatible_json: 입력한 URL의 JSON 문서는 이 버전의 마스토돈과 호환되지 않습니다.
+        invalid_json: 입력한 URL의 JSON 문서 형식이 잘못되었습니다.
+        unable_to_fetch: 입력한 URL에서 문서를 가져오는 중 오류가 발생했습니다.
       last_synced_at: 마지막 동기화 시각
       list_action: 구독 유형
       list_actions:
@@ -138,6 +157,8 @@ ko:
         apply_advisories: 권고를 자동으로 적용합니다
         apply_advisories_safely: 기존 팔로우 관계가 유지되는 권고만 자동으로 적용합니다
         apply_retractions: 권고 철회를 자동으로 반영합니다
+      preflight:
+        continue: 계속
       priority: 우선순위
       priority_hint: 중재 목록은 우선순위에 따라 평가합니다. 숫자가 작은 목록이 숫자가 큰 목록보다 우선합니다.
       retract_automatically: 권고 철회 자동 반영
@@ -147,6 +168,11 @@ ko:
         edit: 구독 수정
         empty: 이 목록에는 아직 권고가 없습니다.
         title: '중재 목록 구독: %{name}'
+      subscription_type: 구독 형식
+      subscription_type_hint: 이 구독에 사용할 형식과 프로토콜을 지정합니다. 구독 중에는 이 설정을 유지하는 것이 좋습니다. 변경에 따른 영향을 잘 아는 경우에만 수정하세요.
+      subscription_types:
+        csv_list: CSV
+        json: JSON
       tabs:
         logs: 로그
         subscriptions: 구독
